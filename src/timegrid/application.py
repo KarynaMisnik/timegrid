@@ -3,6 +3,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 
 from gi.repository import Gtk
+from timegrid.ui.main_window import MainWindow
 
 
 class TimeGridApplication(Gtk.Application):
@@ -14,8 +15,6 @@ class TimeGridApplication(Gtk.Application):
         window = self.get_active_window()
 
         if window is None:
-            window = Gtk.ApplicationWindow(application=self)
-            window.set_title("TimeGrid")
-            window.set_default_size(1200, 800)
+            window = MainWindow(self)
 
         window.present()
