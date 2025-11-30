@@ -6,12 +6,12 @@ The initial development environment has been verified on Ubuntu 22.04.5 LTS.
 
 ## Technology stack
 
-| Technology | Verified version |
-|---|---|
-| Python | 3.10.12 |
-| GTK4 | 4.6.9 |
-| PyGObject | 3.42.1 |
-| SQLite | Provided through Python's sqlite3 module |
+| Technology | Verified version                         |
+| ---------- | ---------------------------------------- |
+| Python     | 3.10.12                                  |
+| GTK4       | 4.6.9                                    |
+| PyGObject  | 3.42.1                                   |
+| SQLite     | Provided through Python's sqlite3 module |
 
 ## 1. Install system dependencies
 
@@ -65,10 +65,41 @@ python3 -c "import sqlite3; print(sqlite3.sqlite_version)"
 python3 -c "import sqlite3; conn = sqlite3.connect(':memory:'); print('Connection successful'); conn.close()"
 ```
 
-## Dependency management
+## 6. Dependency management
 
 Native libraries and system dependencies are managed through APT.
 
 Additional Python development dependencies will be installed inside the virtual environment and declared in the project configuration as development progresses.
 
 The virtual environment must not be committed to version control.
+
+## 7. Upgrade Python packaging tools
+
+With the virtual environment activated, run:
+
+    python3 -m pip install --upgrade pip setuptools wheel
+
+Recent packaging tools are required to support PEP 660
+editable installations.
+
+## 8. Install TimeGrid
+
+From the repository root, run:
+
+    python3 -m pip install -e .
+
+Editable installation allows developers to modify the source
+code without reinstalling the application after every change.
+
+Reinstallation is required when project metadata or entry
+points are modified.
+
+## 9. Launch TimeGrid
+
+With the virtual environment activated, use either:
+
+    timegrid
+
+or:
+
+    python3 -m timegrid
