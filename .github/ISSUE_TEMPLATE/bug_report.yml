@@ -1,0 +1,44 @@
+name: Bug report
+description: Report unexpected application behaviour
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: input
+    id: distribution
+    attributes:
+      label: Linux distribution
+      placeholder: Ubuntu, Arch Linux, Fedora...
+
+  - type: input
+    id: version
+    attributes:
+      label: TimeGrid version
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell
